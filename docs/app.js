@@ -39,14 +39,14 @@ const check = (i) => {
   i.setAttribute('aria-invalid', bad); err.textContent = bad ? err.dataset.bad : '';
   return bad;
 };
-// Netlify receives the form. Opened on this Mac (localhost), the page only says it is a draft.
+// Netlify receives the form. On localhost and on the GitHub Pages preview, the page only says it is a draft.
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const bad = [...form.querySelectorAll('[required]')].filter(check);
   const say = form.querySelector('.say'), send = form.querySelector('button');
   say.textContent = '';
   if (bad.length) { bad[0].focus(); return; }
-  if (location.hostname === 'localhost' || location.protocol === 'file:') { say.textContent = form.dataset.demo; return; }
+  if (location.hostname === 'localhost' || location.hostname.endsWith('.github.io') || location.protocol === 'file:') { say.textContent = form.dataset.demo; return; }
   if (send.disabled) return;
   send.disabled = true; say.textContent = form.dataset.wait;
   try {
