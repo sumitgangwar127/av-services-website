@@ -1,0 +1,11 @@
+# Netlify publishes the "site" folder as it is. Nothing to build.
+[build]
+  publish = "site"
+
+# Draft for the client: keep it out of search engines. Remove this block and site/robots.txt at launch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
